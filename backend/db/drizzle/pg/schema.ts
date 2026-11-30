@@ -1,5 +1,6 @@
 
-import { snakeCase, timestamp,integer,varchar,text,boolean,pgEnum,doublePrecision } from 'drizzle-orm/pg-core';
+import { snakeCase, timestamp,integer,varchar,text,boolean,pgEnum,doublePrecision, jsonb } from 'drizzle-orm/pg-core';
+import { GeoJson } from 'drizzle-orm/postgres/client/geometry';
 
 export const timeRecordTypeEnum = pgEnum("type", [
   "WORK_START",
@@ -28,7 +29,8 @@ export const workplace = snakeCase.table("workplace",{
     name: varchar().notNull(),
     color:varchar().default("#3E87FF"),
     icon: varchar(),
-    active:boolean().default(true).notNull(),
+    restringedArea: jsonb().$type<GeoJson>(),
+    isActive:boolean().default(true).notNull(),
     ...timestamps
 })
 
@@ -37,7 +39,7 @@ export const group = snakeCase.table("group",{
     name: varchar().notNull(),
     color:varchar().default("#3E87FF"),
     icon:varchar(),
-    active:boolean().default(true).notNull(),
+    isActive:boolean().default(true).notNull(),
     ...timestamps
 })
 
@@ -55,7 +57,7 @@ export const user = snakeCase.table("user",{
     password: varchar().notNull(),
     weeklyHours:doublePrecision(),
     maxExtraHours:doublePrecision(),
-    active:boolean().default(true).notNull(),
+    isActive:boolean().default(true).notNull(),
     ...timestamps
 })
 
@@ -108,7 +110,7 @@ export const userRecord = snakeCase.table("userRecord",{
     recordTypeId:integer().references(()=>recordType.id).notNull(),
     start: timestamp({withTimezone:true}),
     end: timestamp({withTimezone:true}),
-    active:boolean().default(true),
+    isActive:boolean().default(true),
     ...timestamps
 })
 
@@ -139,20 +141,32 @@ export const userRequest = snakeCase.table("userRequest",{
     userToChangeId:integer().references(()=>user.id),
     userToChangeCalendarId:integer().references(()=>calendar.id),
     requestTypeId:integer().references(()=>calendarType.id).notNull(),
-    start:timestamp({withTimezone:true}),
-    end:timestamp({withTimezone:true}),
+    start:timestamp({withTimezone:true}).notNull(),
+    end:timestamp({withTimezone:true}).notNull(),
     aditionalData:text(),
     state:requestStateEnum().notNull().default('PENDING'),
     ...timestamps
 })
 
+export const notificationType = snakeCase.table("notificationType",{
+    id:integer().primaryKey().generatedAlwaysAsIdentity(),
+    name:varchar().notNull()
+})
 
 export const notification = snakeCase.table("notification",{
     id:integer().primaryKey().generatedAlwaysAsIdentity(),
     user01Id:integer().references(()=>user.id),
     user02Id:integer().references(()=>user.id),
     userRequestId:integer().references(()=>userRequest.id),
-    type:text(),
+    notificationType:integer().references(()=>notificationType.id).notNull(),
     message:text(),
+    ...timestamps
+})
+
+export const terminal = snakeCase.table("terminal",{
+    id:integer().primaryKey().generatedAlwaysAsIdentity(),
+    name: varchar().notNull(),
+    workplaceId: integer().references(()=>workplace.id).notNull(),
+    idActive:boolean().default(true).notNull(),
     ...timestamps
 })
