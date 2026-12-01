@@ -1,5 +1,5 @@
 
-import { snakeCase, timestamp,integer,varchar,text,boolean,pgEnum,doublePrecision, jsonb } from 'drizzle-orm/pg-core';
+import { snakeCase, timestamp,integer,varchar,text,boolean,pgEnum,doublePrecision, jsonb,AnyPgColumn } from 'drizzle-orm/pg-core';
 import { GeoJson } from 'drizzle-orm/postgres/client/geometry';
 
 export const timeRecordTypeEnum = pgEnum("type", [
@@ -19,7 +19,7 @@ export const requestStateEnum = pgEnum("state",[
 
 
 export const timestamps = {
-    createdAt: timestamp({withTimezone:true}),
+    createdAt: timestamp({withTimezone:true}).defaultNow().notNull(),
     updatedAt: timestamp({withTimezone:true}),
     deletedAd: timestamp({withTimezone:true})
 }
@@ -61,6 +61,27 @@ export const user = snakeCase.table("user",{
     ...timestamps
 })
 
+export const session = snakeCase.table("session",{
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    userId:integer().references(()=>user.id,{onDelete:"cascade"}).notNull(),
+    userAgent:text(),
+    ipAddress:varchar(),
+    createdAt:timestamp({withTimezone:true}).defaultNow().notNull(),
+    lastUsedAt:timestamp({withTimezone:true}),
+    expiresAt:timestamp({withTimezone:true}).notNull(),
+    revokedAt:timestamp({withTimezone:true})
+})
+
+export const refresToken = snakeCase.table("refresToken",{
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    sessionId: integer().references(()=>session.id).notNull(),
+    tokenHas:varchar().notNull().unique(),
+    createdAt:timestamp({withTimezone:true}).defaultNow().notNull(),
+    expiresAt:timestamp({withTimezone:true}).notNull(),
+    revokedAt:timestamp({withTimezone:true}),
+    replaceByTokenId:integer().references(():AnyPgColumn=>refresToken.id)
+})
+
 export const userWorkplaceGroup = snakeCase.table("userWorkplaceGroup",{
     id: integer().primaryKey().generatedAlwaysAsIdentity(),
     userId:integer().references(()=>user.id).unique(),
@@ -83,11 +104,16 @@ export const permission = snakeCase.table("permission",{
     ...timestamps
 })
 
-export const userRolPermission = snakeCase.table("userRolPermission",{
+export const rolPermission = snakeCase.table("rolPermission",{
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    rolId: integer().references(()=>rol.id).notNull().unique(),
+    permissionId:integer().references(()=>rol.id).notNull().unique(),
+})
+
+export const userRol = snakeCase.table("userRol",{
     id: integer().primaryKey().generatedAlwaysAsIdentity(),
     userId:integer().references(()=>user.id).notNull().unique(),
     rolId: integer().references(()=>rol.id).notNull().unique(),
-    permissionId:integer().references(()=>rol.id).notNull().unique(),
     ...timestamps
 })
 
