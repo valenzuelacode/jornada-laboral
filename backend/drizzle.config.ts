@@ -1,5 +1,11 @@
-import 'dotenv/config';
 import { defineConfig } from 'drizzle-kit';
+import dotenv from 'dotenv';
+
+dotenv.config({
+  path: process.env.NODE_ENV === 'develop'
+    ? '.env.local'
+    : '.env',
+})
 
 export default defineConfig({
   out: './drizzle',
