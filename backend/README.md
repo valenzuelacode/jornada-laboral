@@ -5,7 +5,7 @@
 This backend application use pnpm to manage packages and dependencies
 ```bash
   npm install -g pnpm@latest
-  corepack use pnpm@latest
+  pnpm -v #if the terminal show the version you can use pnpm, if not, run the next command: corepack enable pnpm@latest
   pnpm install
 ```
 
@@ -13,6 +13,14 @@ This backend application use pnpm to manage packages and dependencies
 ```bash
   docker compose up -d
 ```
+
+## Environment variables
+For local development, use a .env.local file to store your environment variabels.
+In production, use a .env file.
+The application requires the following environment variables:
+- NODE_ENV=development -- defines the current application environment
+- PORT -- the port on which the server listens.
+- DATABASE_URL -- the PostgreSQL database connection string
 
 ## Drizzle commands
 
