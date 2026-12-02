@@ -19,7 +19,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ConfigModule.forRoot({
       isGlobal:true,
       envFilePath:
-        process.env.NODE_ENV === 'develop'
+        process.env.NODE_ENV === 'development'
         ? '.env.local'
         : '.env'
     })
