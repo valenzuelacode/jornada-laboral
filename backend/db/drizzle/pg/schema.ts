@@ -117,11 +117,10 @@ export const userRol = snakeCase.table("userRol",{
     ...timestamps
 })
 
-export const workplaceGroupRolPermission = snakeCase.table("rolWorkplaceGroupPermission",{
+export const workplaceGroupRol = snakeCase.table("workplaceGroupRol",{
     id: integer().primaryKey().generatedAlwaysAsIdentity(),
     workplaceGroup:integer().references(()=>user.id).notNull().unique(),
     rolId: integer().references(()=>rol.id).notNull().unique(),
-    permissionId:integer().references(()=>rol.id).notNull().unique(),
     ...timestamps
 })
 
