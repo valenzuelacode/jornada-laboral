@@ -2,7 +2,7 @@ import { defineConfig } from 'drizzle-kit';
 import dotenv from 'dotenv';
 
 dotenv.config({
-  path: process.env.NODE_ENV === 'develop'
+  path: process.env.NODE_ENV === 'development'
     ? '.env.local'
     : '.env',
 })
