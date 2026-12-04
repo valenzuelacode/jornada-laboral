@@ -64,7 +64,7 @@ export const user = snakeCase.table("user",{
 export const session = snakeCase.table("session",{
     id: integer().primaryKey().generatedAlwaysAsIdentity(),
     userId:integer().references(()=>user.id,{onDelete:"cascade"}).notNull(),
-    userAgent:text(),
+    userAgent:text(),                                                                                                  
     ipAddress:varchar(),
     createdAt:timestamp({withTimezone:true}).defaultNow().notNull(),
     lastUsedAt:timestamp({withTimezone:true}),

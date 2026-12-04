@@ -1,5 +1,5 @@
-import RefreshToken from "./RefreshToken.js";
-import Session from "./Session.js";
+import RefreshToken from "../entity/RefreshToken.js";
+import Session from "../entity/Session.js";
 
 export default interface AuthRepository
 {

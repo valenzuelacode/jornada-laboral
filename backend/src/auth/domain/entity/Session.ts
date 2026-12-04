@@ -1,4 +1,4 @@
-import { User } from "../../user/domain/User.js"
+import { User } from "../../../user/domain/entity/User.js"
 
 export default class Session{
     id?:number

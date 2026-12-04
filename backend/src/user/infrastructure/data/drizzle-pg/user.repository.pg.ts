@@ -1,6 +1,9 @@
-import { User } from "../../../domain/User.js";
-import UserRepository from "../../../domain/user.repository.js";
+import { Injectable } from "@nestjs/common";
+import { User } from "../../../domain/entity/User.js";
+import UserRepository from "../../../domain/repository/user.repository.js";
 
+
+@Injectable()
 export default class UserRepositoryPg implements UserRepository
 {
     async getById(id:number):Promise<User>

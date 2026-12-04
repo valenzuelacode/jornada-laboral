@@ -1,6 +1,6 @@
 import * as argon2 from "argon2"
 
-export default class Aron2Service{
+export default class Argon2Service{
     
     hasPassword = async (password:string)=>{
         const hash = await argon2.hash(password)
