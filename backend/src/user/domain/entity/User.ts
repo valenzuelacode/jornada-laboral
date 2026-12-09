@@ -6,4 +6,7 @@ export class User{
     weeklyHours?:number
     maxExtraHours?:number
     isActive?:boolean
+    createdAt?:Date
+    updatedAt?:Date
+    deletedAt?:Date
 }

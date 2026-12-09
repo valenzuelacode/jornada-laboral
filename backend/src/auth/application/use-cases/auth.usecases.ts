@@ -1,5 +1,5 @@
-import { User } from "../../../user/domain/entity/User.js";
-import UserRepository from "../../../user/domain/repository/user.repository.js";
+import { User } from "@/user/domain/entity/User.js";
+import UserRepository from "@/user/domain/repository/user.repository.js";
 import Session from "../../domain/entity/Session.js";
 import AuthRepository from "../../domain/repository/auth.repository.js";
 import Aron2Service from "../services/argon2.service.js";
@@ -31,7 +31,8 @@ export default class AuthUsecases
         return newSession
         
     }
-    async generateAccessToken(){
+    async generateAccessToken(user:User):Promise<string>
+    {
 
     }
 
