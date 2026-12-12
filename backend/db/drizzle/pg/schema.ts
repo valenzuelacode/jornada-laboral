@@ -21,7 +21,7 @@ export const requestStateEnum = pgEnum("state",[
 export const timestamps = {
     createdAt: timestamp({withTimezone:true}).defaultNow().notNull(),
     updatedAt: timestamp({withTimezone:true}),
-    deletedAd: timestamp({withTimezone:true})
+    deletedAt: timestamp({withTimezone:true})
 }
 
 export const workplace = snakeCase.table("workplace",{
@@ -58,6 +58,7 @@ export const user = snakeCase.table("user",{
     weeklyHours:doublePrecision(),
     maxExtraHours:doublePrecision(),
     isActive:boolean().default(true).notNull(),
+    changePassword:boolean().default(false).notNull(),
     ...timestamps
 })
 
@@ -117,11 +118,10 @@ export const userRol = snakeCase.table("userRol",{
     ...timestamps
 })
 
-export const workplaceGroupRolPermission = snakeCase.table("rolWorkplaceGroupPermission",{
+export const workplaceGroupRol = snakeCase.table("workplaceGroupRol",{
     id: integer().primaryKey().generatedAlwaysAsIdentity(),
     workplaceGroup:integer().references(()=>user.id).notNull().unique(),
     rolId: integer().references(()=>rol.id).notNull().unique(),
-    permissionId:integer().references(()=>rol.id).notNull().unique(),
     ...timestamps
 })
 
