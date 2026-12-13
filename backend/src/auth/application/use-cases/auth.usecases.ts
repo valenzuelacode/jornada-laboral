@@ -3,6 +3,7 @@ import UserRepository from "@/user/domain/repository/user.repository.js";
 import Session from "../../domain/entity/Session.js";
 import AuthRepository from "../../domain/repository/auth.repository.js";
 import Aron2Service from "../services/argon2.service.js";
+import UserDTO from "@/user/domain/dto/user.dto.js";
 
 export default class AuthUsecases
 {
@@ -12,7 +13,7 @@ export default class AuthUsecases
         private aron2Service:Aron2Service
     ){}
 
-    async login(email:string,password:string):Promise<User>
+    async login(email:string,password:string):Promise<UserDTO>
     {
         const user:User = await this.userRepository.getByEmail(email);
         if(!user) throw new Error("Usuario no encontrado")
@@ -20,7 +21,7 @@ export default class AuthUsecases
         let comparePassword = this.aron2Service.comparePasswords(user.password as string,password as string)
         if(!comparePassword) throw new Error("Usuario y/o contraseña inválida")
     
-        return user
+        return user as UserDTO
     }
 
     async createSession(session:Session):Promise<Session>
@@ -31,13 +32,14 @@ export default class AuthUsecases
         return newSession
         
     }
-    async generateAccessToken(user:User):Promise<string>
+    async generateAccessToken(user:UserDTO):Promise<string>
     {
-
+        throw new Error("Method not implemented.");
     }
 
-    async refreshToken(){
-
+    async generateRefreshToken():Promise<string>
+    {
+        throw new Error("Method not implemented.");
     }
     
 }

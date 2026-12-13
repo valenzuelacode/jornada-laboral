@@ -1,4 +1,5 @@
-export default class UserDto{
+export default class UserDTO 
+{
    id:number
    name:string
    email:string
