@@ -6,8 +6,5 @@ export default class UserDTO
    weeklyHours:number
    maxExtraHours:number
    isActive:boolean
-   createdAt:Date
-   updatedAt:Date
-   deletedAt:Date
    changePassword:boolean
 }

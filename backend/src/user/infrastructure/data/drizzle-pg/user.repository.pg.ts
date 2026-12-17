@@ -5,6 +5,8 @@ import {db} from "@/db/drizzle/pg/index.js";
 import { user as userSchema } from "@/db/drizzle/pg/schema.js";
 import { eq } from "drizzle-orm";
 import UserDTO from "@/user/domain/dto/user.dto.js";
+import UserNewDTO from "@/user/domain/dto/user.new.dto.js";
+import { CreateUserDbError } from "@/user/domain/errors/user.interface.errors.js";
 
 @Injectable()
 export default class UserRepositoryPg implements UserRepository
@@ -18,28 +20,57 @@ export default class UserRepositoryPg implements UserRepository
             id:data[0].id,
             name:data[0].name,
             email:data[0].email,
-            weeklyHours:data[0].weeklyHours,
-            maxExtraHours:data[0].maxExtraHours,
+            weeklyHours:Number(data[0].weeklyHours),
+            maxExtraHours:Number(data[0].maxExtraHours),
             isActive:data[0].isActive,
-            createdAt:data[0].createdAt,
-            updatedAt:data[0].updatedAt,
-            deletedAt:data[0].deletedAt,
             changePassword:data[0].changePassword,
         }
-        return user as UserDTO;
+        return user;
     }
 
     async getByEmail(email:string):Promise<User>
     {
-        const user = await db.select().from(userSchema).where(eq(userSchema.email,email));
-        if (!user) throw new Error("Usuario no encontrado");
-        return user as User;
+        const data = await db.select().from(userSchema).where(eq(userSchema.email,email));
+        if (!data) throw new Error("Usuario no encontrado");
+        const user:User = {
+            id:data[0].id,
+            name:data[0].name,
+            email:data[0].email,
+            password:data[0].password,
+            weeklyHours:Number(data[0].weeklyHours),
+            maxExtraHours:Number(data[0].maxExtraHours),
+            isActive:data[0].isActive,
+            createdAt:new Date(data[0].createdAt),
+            changePassword:data[0].changePassword,
+        }   
+        return user;
     }
 
-    async setUser(user:User):Promise<UserDTO>
+    async setUser(user:UserNewDTO):Promise<UserDTO>
     {
-        const newUser = await db.insert(userSchema).values(user).returning();
-        if(!newUser) throw new Error("Error al crear usuario");
-        return newUser as UserDTO;
+        const result = await db.insert(userSchema).values({
+            name:user.name,
+            email:user.email,
+            password:user.password,
+            weeklyHours:user.weeklyHours,
+            maxExtraHours:user.maxExtraHours,
+            isActive:user.isActive,
+            changePassword:user.changePassword,
+        }).returning({insertedId:userSchema.id})
+
+        if(!result[0].insertedId) throw new CreateUserDbError(`No se pudo crear el usuario en la base de datos. message: ${result}`)
+
+        const userDb:UserDTO = {
+            id:result[0].insertedId,
+            name:user.name,
+            email:user.email,
+            weeklyHours:user.weeklyHours,
+            maxExtraHours:user.maxExtraHours,
+            isActive:user.isActive,
+            changePassword:user.changePassword
+        }
+
+        return userDb;
     }
+
 }

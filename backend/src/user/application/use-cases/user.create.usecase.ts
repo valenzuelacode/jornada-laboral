@@ -5,6 +5,7 @@ import Argon2Service from "@/auth/application/services/argon2.service.js";
 import { User } from "@/user/domain/entity/User.js";
 import UserNewDTO from "@/user/domain/dto/user.new.dto.js";
 import UserDTO from "@/user/domain/dto/user.dto.js";
+
 @Injectable()
 export default class UserCreateUsecase
 {
@@ -14,11 +15,11 @@ export default class UserCreateUsecase
         private readonly argon2Service:Argon2Service
     ){}
 
-    async createUser(user:UserNewDTO):Promise<UserDTO>
+    async execute(user:UserNewDTO):Promise<UserDTO>
     {
-        const hashedPassword = await this.argon2Service.hasPassword(user.password as string);
+        const hashedPassword = await this.argon2Service.hashPassword(user.password as string);
         user.password = hashedPassword;
-        const userDb:User = await this.userRepository.setUser(user);
-        return userDb as UserDTO;
+        const userDb:UserDTO = await this.userRepository.setUser(user);
+        return userDb;
     }
 }

@@ -12,7 +12,7 @@ export class UserService {
 
     async createUser(User:UserNewDTO):Promise<UserDTO>
     {
-        const newUser:UserDTO = await this.UserCreateUsecase.createUser(User);
+        const newUser:UserDTO = await this.UserCreateUsecase.execute(User);
         return newUser as UserDTO;
     }
 
