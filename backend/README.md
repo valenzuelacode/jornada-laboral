@@ -27,8 +27,8 @@ The application requires the following environment variables:
 Use the pnpm scripts below instead of `npx drizzle-kit ...`: npm 12 (bundled with Node 26) misresolves local pnpm bin shims.
 
 ```bash
-  pnpm run db:generate
+  pnpm run db:generate #to generate a .sql file with database schema.
   pnpm run db:migrate
-  pnpm run db:push
+  pnpm run db:push #to push drizzle schema to de pg database
   pnpm run db:studio
 ```

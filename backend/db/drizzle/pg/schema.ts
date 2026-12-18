@@ -52,8 +52,11 @@ export const workplaceGroup = snakeCase.table("workplaceGroup",{
 
 export const user = snakeCase.table("user",{
     id: integer().primaryKey().generatedAlwaysAsIdentity(),
-    name: varchar().notNull(),
+    firstName: varchar().notNull(),
+    lastName: varchar().notNull(),
+    phoneNumber:varchar(),
     email: varchar().notNull().unique(),
+    address:varchar(),
     password: varchar().notNull(),
     weeklyHours:doublePrecision(),
     maxExtraHours:doublePrecision(),
