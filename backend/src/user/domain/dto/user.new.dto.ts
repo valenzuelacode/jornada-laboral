@@ -3,8 +3,8 @@ export default class UserNewDTO
 {
    firstName:string
    lastName:string
-   phoneNumber:string
-   address:string
+   phoneNumber:string|null
+   address:string|null
    email:string
    password:string
    weeklyHours:number

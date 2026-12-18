@@ -16,15 +16,7 @@ export default class UserRepositoryPg implements UserRepository
         const data = await db.select().from(userSchema).where(eq(userSchema.id,id));
         
         if (!data) throw new Error("Usuario no encontrado");
-        const user:UserDTO = {        
-            id:data[0].id,
-            name:data[0].name,
-            email:data[0].email,
-            weeklyHours:Number(data[0].weeklyHours),
-            maxExtraHours:Number(data[0].maxExtraHours),
-            isActive:data[0].isActive,
-            changePassword:data[0].changePassword,
-        }
+        const user:UserDTO = this.getUserDTO(data);
         return user;
     }
 
@@ -34,13 +26,15 @@ export default class UserRepositoryPg implements UserRepository
         if (!data) throw new Error("Usuario no encontrado");
         const user:User = {
             id:data[0].id,
-            name:data[0].name,
+            firstName:data[0].firstName,
+            lastName:data[0].lastName,
+            phoneNumber:data[0].phoneNumber,
+            address:data[0].address,
             email:data[0].email,
             password:data[0].password,
             weeklyHours:Number(data[0].weeklyHours),
             maxExtraHours:Number(data[0].maxExtraHours),
             isActive:data[0].isActive,
-            createdAt:new Date(data[0].createdAt),
             changePassword:data[0].changePassword,
         }   
         return user;
@@ -49,7 +43,10 @@ export default class UserRepositoryPg implements UserRepository
     async setUser(user:UserNewDTO):Promise<UserDTO>
     {
         const result = await db.insert(userSchema).values({
-            name:user.name,
+            firstName:user.firstName,
+            lastName:user.lastName,
+            phoneNumber:user.phoneNumber,
+            address:user.address,
             email:user.email,
             password:user.password,
             weeklyHours:user.weeklyHours,
@@ -62,7 +59,10 @@ export default class UserRepositoryPg implements UserRepository
 
         const userDb:UserDTO = {
             id:result[0].insertedId,
-            name:user.name,
+            firstName:user.firstName,
+            lastName:user.lastName,
+            phoneNumber:user.phoneNumber,
+            address:user.address,
             email:user.email,
             weeklyHours:user.weeklyHours,
             maxExtraHours:user.maxExtraHours,
@@ -71,6 +71,24 @@ export default class UserRepositoryPg implements UserRepository
         }
 
         return userDb;
+    }
+
+
+
+    private getUserDTO(data:any):UserDTO{
+        const user:UserDTO = {
+            id:data[0].id,
+            firstName:data[0].firstName,
+            lastName:data[0].lastName,
+            phoneNumber:data[0].phoneNumber,
+            address:data[0].address,
+            email:data[0].email,
+            weeklyHours:Number(data[0].weeklyHours),
+            maxExtraHours:Number(data[0].maxExtraHours),
+            isActive:data[0].isActive,
+            changePassword:data[0].changePassword,
+        }
+        return user;
     }
 
 }

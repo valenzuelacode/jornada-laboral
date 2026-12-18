@@ -3,7 +3,7 @@ import type { Request } from 'express';
 import { UserService } from './user.service.js';
 import { CreateUserError } from './domain/errors/user.interface.errors.js';
 import { NewUserValidator } from './validators/new.user.validator.js';
-
+import UserDTO from './domain/dto/user.dto.js';
 
 @Controller('user')
 export class UserController {
@@ -26,8 +26,8 @@ export class UserController {
     }
 
     try{
-      console.log('request.body', request.body);
-      return 'Usuario creado';
+      const user:UserDTO = await this.userService.createUser(NEW_USER_VALIDATOR.data)
+      return user;
     }catch(err:unknown){
       if(err instanceof CreateUserError){
         console.log(err.message)
