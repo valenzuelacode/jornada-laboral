@@ -1,8 +1,11 @@
 export default class UserDTO 
 {
    id:number
-   name:string
+   firstName:string
+   lastName:string
+   phoneNumber:string
    email:string
+   address:string
    weeklyHours:number
    maxExtraHours:number
    isActive:boolean

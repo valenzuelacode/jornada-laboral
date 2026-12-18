@@ -1,7 +1,10 @@
 
 export default class UserNewDTO 
 {
-   name:string
+   firstName:string
+   lastName:string
+   phoneNumber:string
+   address:string
    email:string
    password:string
    weeklyHours:number
