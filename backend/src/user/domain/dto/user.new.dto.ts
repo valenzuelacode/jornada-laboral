@@ -1,3 +1,4 @@
+
 export default class UserNewDTO 
 {
    name:string
