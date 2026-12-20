@@ -95,7 +95,7 @@ export const userWorkplaceGroup = snakeCase.table("userWorkplaceGroup",{
 
 export const rol = snakeCase.table("rol",{
     id: integer().primaryKey().generatedAlwaysAsIdentity(),
-    nombre: varchar().notNull().unique(),
+    name: varchar().notNull().unique(),
     color: varchar(),
     icon: varchar(),
     ...timestamps
