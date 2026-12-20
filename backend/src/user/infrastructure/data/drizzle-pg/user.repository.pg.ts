@@ -1,19 +1,25 @@
 import { Injectable } from "@nestjs/common";
 import { User } from "@/user/domain/entity/User.js";
 import UserRepository from "@/user/domain/repository/user.repository.js";
-import {db} from "@/db/drizzle/pg/index.js";
 import { user as userSchema } from "@/db/drizzle/pg/schema.js";
 import { eq } from "drizzle-orm";
 import UserDTO from "@/user/domain/dto/user.dto.js";
 import UserNewDTO from "@/user/domain/dto/user.new.dto.js";
 import { CreateUserDbError } from "@/user/domain/errors/user.interface.errors.js";
+import { InjectDrizzle } from '@nestjs/drizzle';
+import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 
 @Injectable()
 export default class UserRepositoryPg implements UserRepository
 {
+
+    constructor(
+    @InjectDrizzle()
+        private readonly db: NodePgDatabase,
+    ){}
     async getById(id:number):Promise<UserDTO>
     {
-        const data = await db.select().from(userSchema).where(eq(userSchema.id,id));
+        const data = await this.db.select().from(userSchema).where(eq(userSchema.id,id));
         
         if (!data) throw new Error("Usuario no encontrado");
         const user:UserDTO = this.getUserDTO(data);
@@ -22,7 +28,7 @@ export default class UserRepositoryPg implements UserRepository
 
     async getByEmail(email:string):Promise<User>
     {
-        const data = await db.select().from(userSchema).where(eq(userSchema.email,email));
+        const data = await this.db.select().from(userSchema).where(eq(userSchema.email,email));
         if (!data) throw new Error("Usuario no encontrado");
         const user:User = {
             id:data[0].id,
@@ -42,7 +48,7 @@ export default class UserRepositoryPg implements UserRepository
 
     async setUser(user:UserNewDTO):Promise<UserDTO>
     {
-        const result = await db.insert(userSchema).values({
+        const result = await this.db.insert(userSchema).values({
             firstName:user.firstName,
             lastName:user.lastName,
             phoneNumber:user.phoneNumber,
