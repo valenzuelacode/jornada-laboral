@@ -2,7 +2,8 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ConfigModule } from '@nestjs/config';
-import { UserModule } from './user/user.module.js';
+import {drizzle} from "drizzle-orm/node-postgres"
+import { DrizzleModule } from '@nestjs/drizzle';
 
 @Module({
   imports: [
@@ -13,7 +14,10 @@ import { UserModule } from './user/user.module.js';
         ? '.env.local'
         : '.env'
     }),
-    UserModule
+    DrizzleModule.forRoot({
+      drizzle,
+      connection:process.env.DATABASE_URL!,
+    })
   ],
   controllers: [AppController],
   providers: [AppService],
