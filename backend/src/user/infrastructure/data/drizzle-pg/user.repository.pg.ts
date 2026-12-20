@@ -2,7 +2,7 @@ import { Injectable } from "@nestjs/common";
 import { User } from "@/user/domain/entity/User.js";
 import UserRepository from "@/user/domain/repository/user.repository.js";
 import { user as userSchema } from "@/db/drizzle/pg/schema.js";
-import { eq } from "drizzle-orm";
+import { eq } from 'drizzle-orm';
 import UserDTO from "@/user/domain/dto/user.dto.js";
 import UserNewDTO from "@/user/domain/dto/user.new.dto.js";
 import { CreateUserDbError } from "@/user/domain/errors/user.interface.errors.js";
