@@ -1,0 +1,4061 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b3cded33-bfbe-4ef4-b6b9-80139f0cd6f2",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "state"
+      ],
+      "writes": [
+        "s|enum|public.state",
+        "n|enum|public.state",
+        "e|enum|public.state",
+        "n|type|public.state"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "type"
+      ],
+      "writes": [
+        "s|enum|public.type",
+        "n|enum|public.type",
+        "e|enum|public.type",
+        "n|type|public.type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "calendar"
+      ],
+      "writes": [
+        "s|tbl|public.calendar",
+        "n|tbl|public.calendar",
+        "e|tbl|public.calendar",
+        "n|rel|public.calendar",
+        "n|type|public.calendar",
+        "n|rel|public.calendar_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "calendarType"
+      ],
+      "writes": [
+        "s|tbl|public.calendarType",
+        "n|tbl|public.calendarType",
+        "e|tbl|public.calendarType",
+        "n|rel|public.calendarType",
+        "n|type|public.calendarType",
+        "n|rel|public.calendarType_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "group"
+      ],
+      "writes": [
+        "s|tbl|public.group",
+        "n|tbl|public.group",
+        "e|tbl|public.group",
+        "n|rel|public.group",
+        "n|type|public.group",
+        "n|rel|public.group_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "notification"
+      ],
+      "writes": [
+        "s|tbl|public.notification",
+        "n|tbl|public.notification",
+        "e|tbl|public.notification",
+        "n|rel|public.notification",
+        "n|type|public.notification",
+        "n|rel|public.notification_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "notificationType"
+      ],
+      "writes": [
+        "s|tbl|public.notificationType",
+        "n|tbl|public.notificationType",
+        "e|tbl|public.notificationType",
+        "n|rel|public.notificationType",
+        "n|type|public.notificationType",
+        "n|rel|public.notificationType_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "permission"
+      ],
+      "writes": [
+        "s|tbl|public.permission",
+        "n|tbl|public.permission",
+        "e|tbl|public.permission",
+        "n|rel|public.permission",
+        "n|type|public.permission",
+        "n|rel|public.permission_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "recordType"
+      ],
+      "writes": [
+        "s|tbl|public.recordType",
+        "n|tbl|public.recordType",
+        "e|tbl|public.recordType",
+        "n|rel|public.recordType",
+        "n|type|public.recordType",
+        "n|rel|public.recordType_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.type"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "refresToken"
+      ],
+      "writes": [
+        "s|tbl|public.refresToken",
+        "n|tbl|public.refresToken",
+        "e|tbl|public.refresToken",
+        "n|rel|public.refresToken",
+        "n|type|public.refresToken",
+        "n|rel|public.refresToken_pkey",
+        "n|rel|public.refresToken_token_has_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "rol"
+      ],
+      "writes": [
+        "s|tbl|public.rol",
+        "n|tbl|public.rol",
+        "e|tbl|public.rol",
+        "n|rel|public.rol",
+        "n|type|public.rol",
+        "n|rel|public.rol_pkey",
+        "n|rel|public.rol_nombre_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "rolPermission"
+      ],
+      "writes": [
+        "s|tbl|public.rolPermission",
+        "n|tbl|public.rolPermission",
+        "e|tbl|public.rolPermission",
+        "n|rel|public.rolPermission",
+        "n|type|public.rolPermission",
+        "n|rel|public.rolPermission_pkey",
+        "n|rel|public.rolPermission_rol_id_key",
+        "n|rel|public.rolPermission_permission_id_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "session"
+      ],
+      "writes": [
+        "s|tbl|public.session",
+        "n|tbl|public.session",
+        "e|tbl|public.session",
+        "n|rel|public.session",
+        "n|type|public.session",
+        "n|rel|public.session_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "terminal"
+      ],
+      "writes": [
+        "s|tbl|public.terminal",
+        "n|tbl|public.terminal",
+        "e|tbl|public.terminal",
+        "n|rel|public.terminal",
+        "n|type|public.terminal",
+        "n|rel|public.terminal_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "user"
+      ],
+      "writes": [
+        "s|tbl|public.user",
+        "n|tbl|public.user",
+        "e|tbl|public.user",
+        "n|rel|public.user",
+        "n|type|public.user",
+        "n|rel|public.user_pkey",
+        "n|rel|public.user_email_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "userRecord"
+      ],
+      "writes": [
+        "s|tbl|public.userRecord",
+        "n|tbl|public.userRecord",
+        "e|tbl|public.userRecord",
+        "n|rel|public.userRecord",
+        "n|type|public.userRecord",
+        "n|rel|public.userRecord_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "userRequest"
+      ],
+      "writes": [
+        "s|tbl|public.userRequest",
+        "n|tbl|public.userRequest",
+        "e|tbl|public.userRequest",
+        "n|rel|public.userRequest",
+        "n|type|public.userRequest",
+        "n|rel|public.userRequest_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.state"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "userRol"
+      ],
+      "writes": [
+        "s|tbl|public.userRol",
+        "n|tbl|public.userRol",
+        "e|tbl|public.userRol",
+        "n|rel|public.userRol",
+        "n|type|public.userRol",
+        "n|rel|public.userRol_pkey",
+        "n|rel|public.userRol_user_id_key",
+        "n|rel|public.userRol_rol_id_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "userWorkplaceGroup"
+      ],
+      "writes": [
+        "s|tbl|public.userWorkplaceGroup",
+        "n|tbl|public.userWorkplaceGroup",
+        "e|tbl|public.userWorkplaceGroup",
+        "n|rel|public.userWorkplaceGroup",
+        "n|type|public.userWorkplaceGroup",
+        "n|rel|public.userWorkplaceGroup_pkey",
+        "n|rel|public.userWorkplaceGroup_user_id_key",
+        "n|rel|public.userWorkplaceGroup_workplace_group_id_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "workplace"
+      ],
+      "writes": [
+        "s|tbl|public.workplace",
+        "n|tbl|public.workplace",
+        "e|tbl|public.workplace",
+        "n|rel|public.workplace",
+        "n|type|public.workplace",
+        "n|rel|public.workplace_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "workplaceGroup"
+      ],
+      "writes": [
+        "s|tbl|public.workplaceGroup",
+        "n|tbl|public.workplaceGroup",
+        "e|tbl|public.workplaceGroup",
+        "n|rel|public.workplaceGroup",
+        "n|type|public.workplaceGroup",
+        "n|rel|public.workplaceGroup_pkey",
+        "n|rel|public.workplaceGroup_workplace_id_key",
+        "n|rel|public.workplaceGroup_group_id_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "workplaceGroupRol"
+      ],
+      "writes": [
+        "s|tbl|public.workplaceGroupRol",
+        "n|tbl|public.workplaceGroupRol",
+        "e|tbl|public.workplaceGroupRol",
+        "n|rel|public.workplaceGroupRol",
+        "n|type|public.workplaceGroupRol",
+        "n|rel|public.workplaceGroupRol_pkey",
+        "n|rel|public.workplaceGroupRol_workplace_group_key",
+        "n|rel|public.workplaceGroupRol_rol_id_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "calendar"
+      ],
+      "writes": [
+        "s|fk|public.calendar.calendar_user_id_user_id_fkey",
+        "n|fk|public.calendar.calendar_user_id_user_id_fkey",
+        "e|fk|public.calendar.calendar_user_id_user_id_fkey",
+        "n|con|public.calendar.calendar_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.calendar",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.calendar.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "calendar"
+      ],
+      "writes": [
+        "s|fk|public.calendar.calendar_calendar_type_id_calendarType_id_fkey",
+        "n|fk|public.calendar.calendar_calendar_type_id_calendarType_id_fkey",
+        "e|fk|public.calendar.calendar_calendar_type_id_calendarType_id_fkey",
+        "n|con|public.calendar.calendar_calendar_type_id_calendarType_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.calendar",
+        "n|sch|public",
+        "n|tbl|public.calendarType",
+        "n|sch|public",
+        "n|col|public.calendar.calendar_type_id",
+        "n|col|public.calendarType.id",
+        "e|uniqueness|public.calendarType.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "calendarType"
+      ],
+      "writes": [
+        "s|fk|public.calendarType.calendarType_workplace_id_workplace_id_fkey",
+        "n|fk|public.calendarType.calendarType_workplace_id_workplace_id_fkey",
+        "e|fk|public.calendarType.calendarType_workplace_id_workplace_id_fkey",
+        "n|con|public.calendarType.calendarType_workplace_id_workplace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.calendarType",
+        "n|sch|public",
+        "n|tbl|public.workplace",
+        "n|sch|public",
+        "n|col|public.calendarType.workplace_id",
+        "n|col|public.workplace.id",
+        "e|uniqueness|public.workplace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "notification"
+      ],
+      "writes": [
+        "s|fk|public.notification.notification_user01_id_user_id_fkey",
+        "n|fk|public.notification.notification_user01_id_user_id_fkey",
+        "e|fk|public.notification.notification_user01_id_user_id_fkey",
+        "n|con|public.notification.notification_user01_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.notification",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.notification.user01_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "notification"
+      ],
+      "writes": [
+        "s|fk|public.notification.notification_user02_id_user_id_fkey",
+        "n|fk|public.notification.notification_user02_id_user_id_fkey",
+        "e|fk|public.notification.notification_user02_id_user_id_fkey",
+        "n|con|public.notification.notification_user02_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.notification",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.notification.user02_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "notification"
+      ],
+      "writes": [
+        "s|fk|public.notification.notification_user_request_id_userRequest_id_fkey",
+        "n|fk|public.notification.notification_user_request_id_userRequest_id_fkey",
+        "e|fk|public.notification.notification_user_request_id_userRequest_id_fkey",
+        "n|con|public.notification.notification_user_request_id_userRequest_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.notification",
+        "n|sch|public",
+        "n|tbl|public.userRequest",
+        "n|sch|public",
+        "n|col|public.notification.user_request_id",
+        "n|col|public.userRequest.id",
+        "e|uniqueness|public.userRequest.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "notification"
+      ],
+      "writes": [
+        "s|fk|public.notification.notification_notification_type_notificationType_id_fkey",
+        "n|fk|public.notification.notification_notification_type_notificationType_id_fkey",
+        "e|fk|public.notification.notification_notification_type_notificationType_id_fkey",
+        "n|con|public.notification.notification_notification_type_notificationType_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.notification",
+        "n|sch|public",
+        "n|tbl|public.notificationType",
+        "n|sch|public",
+        "n|col|public.notification.notification_type",
+        "n|col|public.notificationType.id",
+        "e|uniqueness|public.notificationType.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "refresToken"
+      ],
+      "writes": [
+        "s|fk|public.refresToken.refresToken_session_id_session_id_fkey",
+        "n|fk|public.refresToken.refresToken_session_id_session_id_fkey",
+        "e|fk|public.refresToken.refresToken_session_id_session_id_fkey",
+        "n|con|public.refresToken.refresToken_session_id_session_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.refresToken",
+        "n|sch|public",
+        "n|tbl|public.session",
+        "n|sch|public",
+        "n|col|public.refresToken.session_id",
+        "n|col|public.session.id",
+        "e|uniqueness|public.session.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "refresToken"
+      ],
+      "writes": [
+        "s|fk|public.refresToken.refresToken_replace_by_token_id_refresToken_id_fkey",
+        "n|fk|public.refresToken.refresToken_replace_by_token_id_refresToken_id_fkey",
+        "e|fk|public.refresToken.refresToken_replace_by_token_id_refresToken_id_fkey",
+        "n|con|public.refresToken.refresToken_replace_by_token_id_refresToken_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.refresToken",
+        "n|sch|public",
+        "n|tbl|public.refresToken",
+        "n|sch|public",
+        "n|col|public.refresToken.replace_by_token_id",
+        "n|col|public.refresToken.id",
+        "e|uniqueness|public.refresToken.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "rolPermission"
+      ],
+      "writes": [
+        "s|fk|public.rolPermission.rolPermission_rol_id_rol_id_fkey",
+        "n|fk|public.rolPermission.rolPermission_rol_id_rol_id_fkey",
+        "e|fk|public.rolPermission.rolPermission_rol_id_rol_id_fkey",
+        "n|con|public.rolPermission.rolPermission_rol_id_rol_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.rolPermission",
+        "n|sch|public",
+        "n|tbl|public.rol",
+        "n|sch|public",
+        "n|col|public.rolPermission.rol_id",
+        "n|col|public.rol.id",
+        "e|uniqueness|public.rol.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "rolPermission"
+      ],
+      "writes": [
+        "s|fk|public.rolPermission.rolPermission_permission_id_rol_id_fkey",
+        "n|fk|public.rolPermission.rolPermission_permission_id_rol_id_fkey",
+        "e|fk|public.rolPermission.rolPermission_permission_id_rol_id_fkey",
+        "n|con|public.rolPermission.rolPermission_permission_id_rol_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.rolPermission",
+        "n|sch|public",
+        "n|tbl|public.rol",
+        "n|sch|public",
+        "n|col|public.rolPermission.permission_id",
+        "n|col|public.rol.id",
+        "e|uniqueness|public.rol.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "session"
+      ],
+      "writes": [
+        "s|fk|public.session.session_user_id_user_id_fkey",
+        "n|fk|public.session.session_user_id_user_id_fkey",
+        "e|fk|public.session.session_user_id_user_id_fkey",
+        "n|con|public.session.session_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.session",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.session.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "terminal"
+      ],
+      "writes": [
+        "s|fk|public.terminal.terminal_workplace_id_workplace_id_fkey",
+        "n|fk|public.terminal.terminal_workplace_id_workplace_id_fkey",
+        "e|fk|public.terminal.terminal_workplace_id_workplace_id_fkey",
+        "n|con|public.terminal.terminal_workplace_id_workplace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.terminal",
+        "n|sch|public",
+        "n|tbl|public.workplace",
+        "n|sch|public",
+        "n|col|public.terminal.workplace_id",
+        "n|col|public.workplace.id",
+        "e|uniqueness|public.workplace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "userRecord"
+      ],
+      "writes": [
+        "s|fk|public.userRecord.userRecord_user_id_user_id_fkey",
+        "n|fk|public.userRecord.userRecord_user_id_user_id_fkey",
+        "e|fk|public.userRecord.userRecord_user_id_user_id_fkey",
+        "n|con|public.userRecord.userRecord_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.userRecord",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.userRecord.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "userRecord"
+      ],
+      "writes": [
+        "s|fk|public.userRecord.userRecord_record_type_id_recordType_id_fkey",
+        "n|fk|public.userRecord.userRecord_record_type_id_recordType_id_fkey",
+        "e|fk|public.userRecord.userRecord_record_type_id_recordType_id_fkey",
+        "n|con|public.userRecord.userRecord_record_type_id_recordType_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.userRecord",
+        "n|sch|public",
+        "n|tbl|public.recordType",
+        "n|sch|public",
+        "n|col|public.userRecord.record_type_id",
+        "n|col|public.recordType.id",
+        "e|uniqueness|public.recordType.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "userRequest"
+      ],
+      "writes": [
+        "s|fk|public.userRequest.userRequest_user_request_id_user_id_fkey",
+        "n|fk|public.userRequest.userRequest_user_request_id_user_id_fkey",
+        "e|fk|public.userRequest.userRequest_user_request_id_user_id_fkey",
+        "n|con|public.userRequest.userRequest_user_request_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.userRequest",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.userRequest.user_request_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "userRequest"
+      ],
+      "writes": [
+        "s|fk|public.userRequest.userRequest_user_request_calendar_id_calendar_id_fkey",
+        "n|fk|public.userRequest.userRequest_user_request_calendar_id_calendar_id_fkey",
+        "e|fk|public.userRequest.userRequest_user_request_calendar_id_calendar_id_fkey",
+        "n|con|public.userRequest.userRequest_user_request_calendar_id_calendar_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.userRequest",
+        "n|sch|public",
+        "n|tbl|public.calendar",
+        "n|sch|public",
+        "n|col|public.userRequest.user_request_calendar_id",
+        "n|col|public.calendar.id",
+        "e|uniqueness|public.calendar.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "userRequest"
+      ],
+      "writes": [
+        "s|fk|public.userRequest.userRequest_user_to_change_id_user_id_fkey",
+        "n|fk|public.userRequest.userRequest_user_to_change_id_user_id_fkey",
+        "e|fk|public.userRequest.userRequest_user_to_change_id_user_id_fkey",
+        "n|con|public.userRequest.userRequest_user_to_change_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.userRequest",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.userRequest.user_to_change_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "userRequest"
+      ],
+      "writes": [
+        "s|fk|public.userRequest.userRequest_user_to_change_calendar_id_calendar_id_fkey",
+        "n|fk|public.userRequest.userRequest_user_to_change_calendar_id_calendar_id_fkey",
+        "e|fk|public.userRequest.userRequest_user_to_change_calendar_id_calendar_id_fkey",
+        "n|con|public.userRequest.userRequest_user_to_change_calendar_id_calendar_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.userRequest",
+        "n|sch|public",
+        "n|tbl|public.calendar",
+        "n|sch|public",
+        "n|col|public.userRequest.user_to_change_calendar_id",
+        "n|col|public.calendar.id",
+        "e|uniqueness|public.calendar.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "userRequest"
+      ],
+      "writes": [
+        "s|fk|public.userRequest.userRequest_request_type_id_calendarType_id_fkey",
+        "n|fk|public.userRequest.userRequest_request_type_id_calendarType_id_fkey",
+        "e|fk|public.userRequest.userRequest_request_type_id_calendarType_id_fkey",
+        "n|con|public.userRequest.userRequest_request_type_id_calendarType_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.userRequest",
+        "n|sch|public",
+        "n|tbl|public.calendarType",
+        "n|sch|public",
+        "n|col|public.userRequest.request_type_id",
+        "n|col|public.calendarType.id",
+        "e|uniqueness|public.calendarType.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "userRol"
+      ],
+      "writes": [
+        "s|fk|public.userRol.userRol_user_id_user_id_fkey",
+        "n|fk|public.userRol.userRol_user_id_user_id_fkey",
+        "e|fk|public.userRol.userRol_user_id_user_id_fkey",
+        "n|con|public.userRol.userRol_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.userRol",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.userRol.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "userRol"
+      ],
+      "writes": [
+        "s|fk|public.userRol.userRol_rol_id_rol_id_fkey",
+        "n|fk|public.userRol.userRol_rol_id_rol_id_fkey",
+        "e|fk|public.userRol.userRol_rol_id_rol_id_fkey",
+        "n|con|public.userRol.userRol_rol_id_rol_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.userRol",
+        "n|sch|public",
+        "n|tbl|public.rol",
+        "n|sch|public",
+        "n|col|public.userRol.rol_id",
+        "n|col|public.rol.id",
+        "e|uniqueness|public.rol.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "userWorkplaceGroup"
+      ],
+      "writes": [
+        "s|fk|public.userWorkplaceGroup.userWorkplaceGroup_user_id_user_id_fkey",
+        "n|fk|public.userWorkplaceGroup.userWorkplaceGroup_user_id_user_id_fkey",
+        "e|fk|public.userWorkplaceGroup.userWorkplaceGroup_user_id_user_id_fkey",
+        "n|con|public.userWorkplaceGroup.userWorkplaceGroup_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.userWorkplaceGroup",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.userWorkplaceGroup.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "userWorkplaceGroup"
+      ],
+      "writes": [
+        "s|fk|public.userWorkplaceGroup.userWorkplaceGroup_workplace_group_id_workplaceGroup_id_fkey",
+        "n|fk|public.userWorkplaceGroup.userWorkplaceGroup_workplace_group_id_workplaceGroup_id_fkey",
+        "e|fk|public.userWorkplaceGroup.userWorkplaceGroup_workplace_group_id_workplaceGroup_id_fkey",
+        "n|con|public.userWorkplaceGroup.userWorkplaceGroup_workplace_group_id_workplaceGroup_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.userWorkplaceGroup",
+        "n|sch|public",
+        "n|tbl|public.workplaceGroup",
+        "n|sch|public",
+        "n|col|public.userWorkplaceGroup.workplace_group_id",
+        "n|col|public.workplaceGroup.id",
+        "e|uniqueness|public.workplaceGroup.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "workplaceGroup"
+      ],
+      "writes": [
+        "s|fk|public.workplaceGroup.workplaceGroup_workplace_id_workplace_id_fkey",
+        "n|fk|public.workplaceGroup.workplaceGroup_workplace_id_workplace_id_fkey",
+        "e|fk|public.workplaceGroup.workplaceGroup_workplace_id_workplace_id_fkey",
+        "n|con|public.workplaceGroup.workplaceGroup_workplace_id_workplace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.workplaceGroup",
+        "n|sch|public",
+        "n|tbl|public.workplace",
+        "n|sch|public",
+        "n|col|public.workplaceGroup.workplace_id",
+        "n|col|public.workplace.id",
+        "e|uniqueness|public.workplace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "workplaceGroup"
+      ],
+      "writes": [
+        "s|fk|public.workplaceGroup.workplaceGroup_group_id_group_id_fkey",
+        "n|fk|public.workplaceGroup.workplaceGroup_group_id_group_id_fkey",
+        "e|fk|public.workplaceGroup.workplaceGroup_group_id_group_id_fkey",
+        "n|con|public.workplaceGroup.workplaceGroup_group_id_group_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.workplaceGroup",
+        "n|sch|public",
+        "n|tbl|public.group",
+        "n|sch|public",
+        "n|col|public.workplaceGroup.group_id",
+        "n|col|public.group.id",
+        "e|uniqueness|public.group.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "workplaceGroupRol"
+      ],
+      "writes": [
+        "s|fk|public.workplaceGroupRol.workplaceGroupRol_workplace_group_user_id_fkey",
+        "n|fk|public.workplaceGroupRol.workplaceGroupRol_workplace_group_user_id_fkey",
+        "e|fk|public.workplaceGroupRol.workplaceGroupRol_workplace_group_user_id_fkey",
+        "n|con|public.workplaceGroupRol.workplaceGroupRol_workplace_group_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.workplaceGroupRol",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.workplaceGroupRol.workplace_group",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "workplaceGroupRol"
+      ],
+      "writes": [
+        "s|fk|public.workplaceGroupRol.workplaceGroupRol_rol_id_rol_id_fkey",
+        "n|fk|public.workplaceGroupRol.workplaceGroupRol_rol_id_rol_id_fkey",
+        "e|fk|public.workplaceGroupRol.workplaceGroupRol_rol_id_rol_id_fkey",
+        "n|con|public.workplaceGroupRol.workplaceGroupRol_rol_id_rol_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.workplaceGroupRol",
+        "n|sch|public",
+        "n|tbl|public.rol",
+        "n|sch|public",
+        "n|col|public.workplaceGroupRol.rol_id",
+        "n|col|public.rol.id",
+        "e|uniqueness|public.rol.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "calendar",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "calendarType",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "group",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "notification",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "notificationType",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "permission",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "recordType",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "refresToken",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "rol",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "rolPermission",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "session",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "terminal",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "user",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "userRecord",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "userRequest",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "userRol",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "userWorkplaceGroup",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "workplace",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "workplaceGroup",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "workplaceGroupRol",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "state",
+      "values": [
+        "ACCEPTED",
+        "REJECTED",
+        "PENDING"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "type",
+      "values": [
+        "WORK_START",
+        "WORK_END",
+        "BREAK_START",
+        "BREAK_END",
+        "PERMISSION_START",
+        "PERMISSION_END"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "calendar",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "calendar_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendar",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendar",
+      "name": "calendar_type_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendar",
+      "name": "start",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendar",
+      "name": "end",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendar",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendar",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendar",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendar",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendarType",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "calendarType_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendarType",
+      "name": "workplace_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendarType",
+      "name": "name",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendarType",
+      "name": "for_request",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendarType",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendarType",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendarType",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendarType",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "group",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "group_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "group",
+      "name": "name",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "group",
+      "name": "color",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "'#3E87FF'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "group",
+      "name": "icon",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "group",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "group",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "group",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "group",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "notification_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "user01_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "user02_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "user_request_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "notification_type",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "message",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "notificationType",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "notificationType_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "notificationType",
+      "name": "name",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "permission",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "permission_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "permission",
+      "name": "name",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "permission",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "permission",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "permission",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "permission",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recordType",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "recordType_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recordType",
+      "name": "name",
+      "type": "type",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "refresToken",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "refresToken_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "refresToken",
+      "name": "session_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "refresToken",
+      "name": "token_has",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "refresToken",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "refresToken",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "refresToken",
+      "name": "revoked_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "refresToken",
+      "name": "replace_by_token_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "rol",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "rol_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "rol",
+      "name": "nombre",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "rol",
+      "name": "color",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "rol",
+      "name": "icon",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "rol",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "rol",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "rol",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "rolPermission",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "rolPermission_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "rolPermission",
+      "name": "rol_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "rolPermission",
+      "name": "permission_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "session_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "user_agent",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "ip_address",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "last_used_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "revoked_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "terminal",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "terminal_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "terminal",
+      "name": "name",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "terminal",
+      "name": "workplace_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "terminal",
+      "name": "id_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "terminal",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "terminal",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "terminal",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "user_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "name",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "email",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "password",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "weekly_hours",
+      "type": "double precision",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "max_extra_hours",
+      "type": "double precision",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRecord",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "userRecord_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRecord",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRecord",
+      "name": "record_type_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRecord",
+      "name": "start",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRecord",
+      "name": "end",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRecord",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRecord",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRecord",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRecord",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "userRequest_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "user_request_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "user_request_calendar_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "user_to_change_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "user_to_change_calendar_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "request_type_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "start",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "end",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "aditional_data",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "state",
+      "type": "state",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'PENDING'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRol",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "userRol_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRol",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRol",
+      "name": "rol_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRol",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRol",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userRol",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userWorkplaceGroup",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "userWorkplaceGroup_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userWorkplaceGroup",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userWorkplaceGroup",
+      "name": "workplace_group_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userWorkplaceGroup",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userWorkplaceGroup",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "userWorkplaceGroup",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplace",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "workplace_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplace",
+      "name": "name",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplace",
+      "name": "color",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "'#3E87FF'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplace",
+      "name": "icon",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplace",
+      "name": "restringed_area",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplace",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplace",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplace",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplace",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroup",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "workplaceGroup_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroup",
+      "name": "workplace_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroup",
+      "name": "group_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroup",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroup",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroup",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroupRol",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "workplaceGroupRol_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroupRol",
+      "name": "workplace_group",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroupRol",
+      "name": "rol_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroupRol",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroupRol",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroupRol",
+      "name": "deleted_ad",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "calendar",
+      "name": "calendar_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "calendar",
+      "name": "calendar_calendar_type_id_calendarType_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "calendar_type_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "calendarType",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "calendarType",
+      "name": "calendarType_workplace_id_workplace_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "workplace_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "workplace",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "notification_user01_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user01_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "notification_user02_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user02_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "notification_user_request_id_userRequest_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_request_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "userRequest",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "notification_notification_type_notificationType_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "notification_type"
+      ],
+      "schemaTo": "public",
+      "tableTo": "notificationType",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "refresToken",
+      "name": "refresToken_session_id_session_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "session_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "session",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "refresToken",
+      "name": "refresToken_replace_by_token_id_refresToken_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "replace_by_token_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "refresToken",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "rolPermission",
+      "name": "rolPermission_rol_id_rol_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "rol_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "rol",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "rolPermission",
+      "name": "rolPermission_permission_id_rol_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "permission_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "rol",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "session_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "terminal",
+      "name": "terminal_workplace_id_workplace_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "workplace_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "workplace",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "userRecord",
+      "name": "userRecord_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "userRecord",
+      "name": "userRecord_record_type_id_recordType_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "record_type_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "recordType",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "userRequest_user_request_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_request_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "userRequest_user_request_calendar_id_calendar_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_request_calendar_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "calendar",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "userRequest_user_to_change_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_to_change_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "userRequest_user_to_change_calendar_id_calendar_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_to_change_calendar_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "calendar",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "userRequest_request_type_id_calendarType_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "request_type_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "calendarType",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "userRol",
+      "name": "userRol_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "userRol",
+      "name": "userRol_rol_id_rol_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "rol_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "rol",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "userWorkplaceGroup",
+      "name": "userWorkplaceGroup_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "userWorkplaceGroup",
+      "name": "userWorkplaceGroup_workplace_group_id_workplaceGroup_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "workplace_group_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "workplaceGroup",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroup",
+      "name": "workplaceGroup_workplace_id_workplace_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "workplace_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "workplace",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroup",
+      "name": "workplaceGroup_group_id_group_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "group_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "group",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroupRol",
+      "name": "workplaceGroupRol_workplace_group_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "workplace_group"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroupRol",
+      "name": "workplaceGroupRol_rol_id_rol_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "rol_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "rol",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "calendar",
+      "name": "calendar_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "calendarType",
+      "name": "calendarType_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "group",
+      "name": "group_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "notification",
+      "name": "notification_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "notificationType",
+      "name": "notificationType_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "permission",
+      "name": "permission_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "recordType",
+      "name": "recordType_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "refresToken",
+      "name": "refresToken_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "rol",
+      "name": "rol_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "rolPermission",
+      "name": "rolPermission_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "session_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "terminal",
+      "name": "terminal_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "user_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "userRecord",
+      "name": "userRecord_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "userRequest",
+      "name": "userRequest_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "userRol",
+      "name": "userRol_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "userWorkplaceGroup",
+      "name": "userWorkplaceGroup_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "workplace",
+      "name": "workplace_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroup",
+      "name": "workplaceGroup_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroupRol",
+      "name": "workplaceGroupRol_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "refresToken",
+      "name": "refresToken_token_has_key",
+      "nameExplicit": false,
+      "columns": [
+        "token_has"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "rol",
+      "name": "rol_nombre_key",
+      "nameExplicit": false,
+      "columns": [
+        "nombre"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "rolPermission",
+      "name": "rolPermission_rol_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "rol_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "rolPermission",
+      "name": "rolPermission_permission_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "permission_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "user_email_key",
+      "nameExplicit": false,
+      "columns": [
+        "email"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "userRol",
+      "name": "userRol_user_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "userRol",
+      "name": "userRol_rol_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "rol_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "userWorkplaceGroup",
+      "name": "userWorkplaceGroup_user_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "userWorkplaceGroup",
+      "name": "userWorkplaceGroup_workplace_group_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "workplace_group_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroup",
+      "name": "workplaceGroup_workplace_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "workplace_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroup",
+      "name": "workplaceGroup_group_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "group_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroupRol",
+      "name": "workplaceGroupRol_workplace_group_key",
+      "nameExplicit": false,
+      "columns": [
+        "workplace_group"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "workplaceGroupRol",
+      "name": "workplaceGroupRol_rol_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "rol_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    }
+  ]
+}

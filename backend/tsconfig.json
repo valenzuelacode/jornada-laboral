@@ -18,6 +18,12 @@
     "skipLibCheck": true,
     "strict": true,
     "strictPropertyInitialization": false,
-    "types": ["vitest/globals", "node"]
+    "types": ["vitest/globals", "node"],
+    "paths": {
+      "@/db/*": ["./db/*"],
+      "@/*": ["./src/*"],
+      "@/auth/*": ["./src/auth/*"],
+      "@/user/*": ["./src/user/*"],
+    }
   }
 }
