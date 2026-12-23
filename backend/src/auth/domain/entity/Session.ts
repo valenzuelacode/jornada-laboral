@@ -7,5 +7,5 @@ export default class Session{
     ipAddress:string
     lastUsedAt:Date
     expiresAt:Date
-    revokedAt:Date
+    revokedAt:Date | null = null
 }
