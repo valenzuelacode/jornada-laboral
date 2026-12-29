@@ -24,6 +24,7 @@
       "@/*": ["./src/*"],
       "@/auth/*": ["./src/auth/*"],
       "@/user/*": ["./src/user/*"],
+      "@/group/*": ["./src/group/*"],
     }
   }
 }
