@@ -32,3 +32,8 @@ Use the pnpm scripts below instead of `npx drizzle-kit ...`: npm 12 (bundled wit
   pnpm run db:push #to push drizzle schema to de pg database
   pnpm run db:studio
 ```
+
+## Generate resources with nest cli
+```bash
+  pnpm exec nest g resource [resource]
+```
