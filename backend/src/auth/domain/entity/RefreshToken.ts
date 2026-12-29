@@ -7,4 +7,5 @@ export default class RefreshToken {
     expiresAt: Date
     revokedAt: Date | null = null
     replaceByTokenId: RefreshToken | null = null
+
 }

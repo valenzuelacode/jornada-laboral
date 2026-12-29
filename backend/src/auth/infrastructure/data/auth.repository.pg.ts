@@ -15,6 +15,7 @@ import {
    RefreshTokenCreationError
 } from '@/auth/domain/errors/auth.errors.js'
 import { User } from "@/user/domain/entity/User.js";
+
 export default class AuthRepositoryPg implements AuthRepository
 {
    constructor(
